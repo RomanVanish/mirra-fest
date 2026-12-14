@@ -784,6 +784,32 @@ footer a{text-decoration:none}
   .strip b{font-size:2rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* Приглашение в фотоальбом */
+.album-invite{display:block;position:relative;text-decoration:none;color:#fff9ed;background:radial-gradient(ellipse at 50% 95%,#733753 0%,transparent 72%),#301727;overflow:hidden}
+.album-invite:focus-visible{outline:3px solid #ffdb82;outline-offset:-4px}
+.album-inner{display:flex;align-items:center;justify-content:space-between;margin:auto;max-width:1140px;padding:34px 32px 38px;gap:12px}
+.album-inner::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,#ffd69999,transparent)}
+.album-copy{display:grid;justify-items:center;gap:21px;text-align:center}
+.album-title{font:500 clamp(1.7rem,3.55vw,2.85rem)/1.2 var(--font-display);letter-spacing:-.03em}
+.album-title i{color:#ffdc91;white-space:nowrap}
+.album-button{display:inline-flex;align-items:center;justify-content:center;gap:11px;color:#391b29;font:600 clamp(1rem,1.52vw,1.15rem)/1.3 var(--font-body);border-radius:999px;padding:15px 28px 15px 23px;background:linear-gradient(115deg,#ffe49b,#ffb75c);box-shadow:0 6px 24px #ffae492e,inset 0 1px 0 #fff6cf;transition:transform .28s,box-shadow .28s}
+.print{width:21%;height:auto;background:#fff9ef;padding:5px 5px 10px;border-radius:4px;box-shadow:0 10px 24px #18051473;transform:rotate(var(--tilt));transition:transform .36s ease}
+.print-left{--tilt:-6deg}
+.print-right{--tilt:6deg}
+@media(hover:hover){
+  .album-invite:hover .print{transform:rotate(calc(var(--tilt) * .5)) scale(1.04)}
+  .album-invite:hover .album-button{transform:translateY(-2px);box-shadow:0 7px 28px #ffae495c}
+}
+@media(max-width:760px){
+  .album-inner{display:grid;grid-template-columns:1fr 1fr;gap:20px 0;padding:24px 12px 27px}
+  .album-copy{grid-column:span 2;grid-row:2;gap:16px}
+  .album-title{font-size:clamp(1.28rem,5.75vw,2.15rem)}
+  .print{width:min(86%,160px);padding:3px 3px 6px}
+  .print-left{justify-self:end;margin-right:-4px}
+  .print-right{margin-left:-4px}
+  .album-button{padding:13px 22px 13px 17px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){.album-button,.print{transition:none}}
 </style>
 </head>
 <body>
@@ -825,6 +851,22 @@ footer a{text-decoration:none}
 </div>
 
 <main id="start">
+<a class="album-invite" href="gallery.html">
+  <span class="album-inner">
+    <img class="print print-left" src="img/gallery/thumb/IMG_3793.webp" alt="" width="720" height="480">
+    <span class="album-copy">
+      <span class="album-title">Взгляните, <i>как это было</i></span>
+      <span class="album-button">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V8a1.8 1.8 0 0 1 3.6 0v5a1.75 1.75 0 0 1 3.5 0v1a1.7 1.7 0 0 1 3.4 0v1.5a1.65 1.65 0 0 1 3.3 0V19c0 3-2.2 6.5-5.8 6.5h-3c-2.2 0-3.8-.9-5.2-2.6l-5.2-6.1c-1.6-2 1-4.1 2.7-2.8L12 16Z"/>
+          <path d="M13.8 3.2V1M8.8 5 7.1 3.3M7 9H4.4M18.8 5l1.7-1.7"/>
+        </svg>
+        Открыть фотогалерею
+      </span>
+    </span>
+    <img class="print print-right" src="img/gallery/thumb/IMG_4020.webp" alt="" width="720" height="446">
+  </span>
+</a>
 <!-- 1. Первый экран -->
 <section class="hero">
   <div class="wrap">

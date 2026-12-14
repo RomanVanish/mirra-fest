@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf5">
+<title>Фотогалерея · От Страха к Любви</title>
+<meta name="description" content="Фотографии с фестиваля психологических практик «От Страха к Любви» в центре «МирРа». Санкт-Петербург, 21 ноября 2026 года.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="gallery.css">
+<script defer src="photos.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="frame bar">
+    <a class="brand" href="index.html">От Страха <i>к</i> Любви</a>
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>
+      На сайт фестиваля
+    </a>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <svg class="sun" viewBox="0 0 126 36" aria-hidden="true">
+      <path d="M1 34H125M43 34a20 20 0 0 1 40 0" />
+      <path d="M63 1V9M47 6l4 6M35 17l7 4M79 6l-4 6M91 17l-7 4"/>
+    </svg>
+    <h1>Фотогалерея</h1>
+    <p>21 ноября 2026 <span>·</span> Центр «МирРа» <span>·</span> <span id="total"></span></p>
+  </div>
+  <div class="frame" id="album" role="group" aria-label="Фотографии фестиваля"></div>
+  <noscript>Для просмотра фотоальбома включите JavaScript в браузере.</noscript>
+  <footer><a href="#top">Наверх ↑</a></footer>
+</main>
+<dialog id="viewer" aria-label="Просмотр фотографий">
+  <div class="tools">
+    <span id="position" aria-live="polite" aria-atomic="true"></span>
+    <a download id="save" aria-label="Скачать фото" title="Скачать фото">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      Скачать
+    </a>
+    <button id="close" type="button" aria-label="Закрыть" title="Закрыть (Esc)" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+  </div>
+  <div id="stage"></div>
+  <div class="arrows">
+    <button id="prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button>
+    <button id="next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
